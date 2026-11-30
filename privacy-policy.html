@@ -68,7 +68,7 @@
       <ul>
         <li>Sprite Sanctuary works for you only. It does not report to an employer, a school or anyone else.</li>
         <li>On a computer, it looks at which app, window title and browser tab is in front <strong>about once a minute, and only during an on-screen block you planned</strong>. During screen-free blocks it checks only whether the keyboard or mouse was used. During free time and unplanned time it reads no windows.</li>
-        <li>Sprite Sanctuary does not take screenshots, record the screen, or record what you type into other apps.</li>
+        <li>When it asks the AI whether a window is on task, it sends a small <strong>screenshot of that window</strong> with its title, unless you turn off "Let the AI see your screen". Screenshots are never saved, on your computer or on our server. It doesn't record the screen or what you type into other apps.</li>
         <li>Your plan, your pet, your answers about you, your weekly review and what you ask the AI to remember <strong>sync to your Sprite Sanctuary account</strong>, so your computers and your phone share them.</li>
         <li>The log of what it sees on your screen stays on that computer. Only each day's totals (minutes on and off task) go to your account, for the weekly review on your phone, along with any site or app you mark as part of a task.</li>
         <li>To judge a window, its title and address go to <strong>the AI you pick</strong>: Sprite Sanctuary AI, which passes them through our server to Anthropic (we keep only how much you used), or your own Claude Code or ChatGPT plan. The AI box on your phone always uses Sprite Sanctuary AI.</li>
@@ -104,8 +104,13 @@
       <li><strong>Screen-free block</strong> (for example, reading a book): Sprite Sanctuary reads no windows. Every few seconds it checks only whether the keyboard or mouse has been used recently, using the system's "last input" time. It never sees which keys you pressed or what you typed.</li>
       <li><strong>Free time, and time with nothing planned:</strong> Sprite Sanctuary reads no windows. It still checks whether the keyboard or mouse is in use, so the slime can get "curious" and nudge you to plan something.</li>
     </ul>
-    <p>Sprite Sanctuary does not take screenshots, record the screen, read page contents, or read incognito or private tabs. Keyboard and mouse use is not counted while a Sprite Sanctuary window is in front, and while the computer is locked or asleep nothing is checked.</p>
-    <p>On a Mac, reading other apps' window titles needs macOS's Screen Recording permission. Sprite Sanctuary uses it only to read window titles. It never reads what is on the screen.</p>
+    <h3>Screenshots of the window in front</h3>
+    <p>During an on-screen block, Sprite Sanctuary first checks your own allowed and blocked lists and the answers it has seen before. When none of those decide a window, it asks the AI you picked (section 4). Each time it asks, it also takes a screenshot of <strong>the window in front</strong>, shrinks it to 768 pixels on its longest side, and sends it with the window's title, so the AI can see what you are working on. To find that window, the system makes small images of the open windows; Sprite Sanctuary keeps only the one in front and drops the rest straight away.</p>
+    <p>The screenshot stays in memory until it is sent. It is <strong>never written to disk</strong> on your computer and <strong>never kept on our server</strong>. The activity log notes only that a screenshot was used, and its size.</p>
+    <p>This is on unless you turn it off. Setup tells you about it, and the <strong>Let the AI see your screen</strong> switch in Settings turns it off. With it off, Sprite Sanctuary does not take screenshots, and the AI judges a window by its title and address alone.</p>
+    <h3>What it never does</h3>
+    <p>Sprite Sanctuary never records the screen or video, and it takes no screenshots outside the checks above. The extension never reports incognito or private tabs (section 7). If such a window is in front during an on-screen block, though, its window title is read like any other, and it can be in the screenshot. Keyboard and mouse use is not counted while a Sprite Sanctuary window is in front, and while the computer is locked or asleep nothing is checked.</p>
+    <p>On a Mac, reading other apps' window titles and taking the screenshot above need macOS's Screen Recording permission. Sprite Sanctuary uses it only for those two things.</p>
     <p>Sprite Sanctuary also keeps what you enter yourself: tasks, goals, time blocks, what you type into the AI box, things you ask it to remember, your answers to its get-to-know-you questions ("About you"), your weekly review choices, and your answers to the slime's questions (such as "Did you finish?" or "Is this part of my task?").</p>
     <p>If you import a calendar using a private iCal link instead of signing in with Google, Sprite Sanctuary reads your clipboard while it waits for you to copy that link (for up to 10 minutes). It uses the clipboard only if it holds a Google Calendar iCal address.</p>
 
@@ -134,7 +139,7 @@
       <li>Small bookkeeping items, such as which imported events you removed and which merge suggestions you dismissed.</li>
     </ul>
     <p>Each change carries a random ID that each install makes for itself, to tell your devices apart. It is never your computer's name or anything else about the device.</p>
-    <p><strong>Never synced:</strong> the activity log (window titles, addresses, app names and verdicts), AI box messages, sign-in tokens, your Google connection, which AI you picked, and anything about which phone apps you use or which ones you allowed.</p>
+    <p><strong>Never synced:</strong> the activity log (window titles, addresses, app names and verdicts), screenshots (they are never saved anywhere), AI box messages, sign-in tokens, your Google connection, which AI you picked, and anything about which phone apps you use or which ones you allowed.</p>
     <p>Synced items are stored in a database run by Supabase, the same service that handles your sign-in (section 5). Each account can read and change only its own items. When you sign out of a computer, it stops syncing and keeps its own copy. When you sign out of the phone, it clears the account's data from the phone.</p>
 
     <h2 id="ai">4. The AI you pick</h2>
@@ -147,10 +152,11 @@
     <p>The AI box on the Android app always uses Sprite Sanctuary AI.</p>
     <p>Whichever AI you pick, this is what is sent to it:</p>
     <ul>
-      <li><strong>To judge a window</strong> during an on-screen block: the task's title and description, the app's program name, the window title, and the tab's address. Sprite Sanctuary first checks your own allowed and blocked lists and the answers it has seen before, and asks the AI only when none of those decide it.</li>
+      <li><strong>To judge a window</strong> during an on-screen block: the task's title and description, the app's program name, the window title, the tab's address, and a screenshot of the window, unless you turned that off (section 1). Sprite Sanctuary first checks your own allowed and blocked lists and the answers it has seen before, and asks the AI only when none of those decide it.</li>
       <li><strong>When you use the AI box:</strong> your message and a short summary of the moment (the date and time, what's planned, why the slime feels the way it does, questions waiting for you, and recent messages; on a computer, also the window in front). The AI can also look up and change your plan through Sprite Sanctuary's own tools: tasks, goals, time blocks, imported calendar events, how focused you were on a day (on a computer, this includes the sites that pulled you away) and saved memories. Whatever it looks up is sent to that AI.</li>
       <li><strong>When it plans with you</strong> (for example, planning your day or breaking a goal into tasks): your About you answers along with your plan, and any memories it looks up.</li>
     </ul>
+    <p>With Sprite Sanctuary AI, our server passes the screenshot to Anthropic with the rest of the request and keeps none of it: it stores only the usage numbers above, and its own logs record only errors, never what was sent. Whichever AI you pick, Anthropic or OpenAI handles the screenshot like the rest of the request, under its own terms.</p>
     <p>Each AI can use Sprite Sanctuary's tools only. Sprite Sanctuary AI's requests are handled by Anthropic under its commercial terms and <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>. With Claude Code, Anthropic handles the data under your own agreement with Anthropic. With ChatGPT, OpenAI handles it under your agreement with OpenAI and <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a>.</p>
     <div class="todo"><strong>OWNER TODO:</strong> Check the terms on the Anthropic account behind Sprite Sanctuary AI's API key, then say here how long Anthropic keeps those requests and whether they are used to train models.</div>
 
