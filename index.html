@@ -59,7 +59,7 @@
          with links to the Mac and Android, and shows every note. -->
     <div class="download">
       <a class="button" id="get" href="https://github.com/Quadeatschool/sprite-sanctuary/releases/latest/download/Sprite-Sanctuary-Setup.exe">Download for Windows</a>
-      <span class="small" id="needs">Free · Windows 10 or 11 (64-bit) · Early test version</span>
+      <span class="small" id="needs">Version <span class="ver" data-for="Windows">0.1.5</span> · Free · Windows 10 or 11 (64-bit) · Early test version</span>
     </div>
     <!-- New releases have no Mac installer for now (focus-pet Q326), so the Mac link goes to 0.1.2, the last one with it. -->
     <p class="small other" id="other">On a Mac? <a href="https://github.com/Quadeatschool/sprite-sanctuary/releases/download/v0.1.2/Sprite-Sanctuary-Mac.pkg">Download version 0.1.2 for Mac</a> (Apple Silicon and Intel). The Mac version is a few updates behind for now.</p>
@@ -89,7 +89,7 @@
       <p>The phone app shares your plan and your pet with your computers. During a task it blocks the apps you haven't allowed for it, and your pet jumps in to send you back. It needs Android 7.0 or later. iPhone: not yet.</p>
       <div class="download" id="android-get">
         <a class="button" href="https://github.com/Quadeatschool/sprite-sanctuary/releases/latest/download/Sprite-Sanctuary-Android.apk">Download for Android</a>
-        <span class="small">Free · Android 7.0 or later · Early test version</span>
+        <span class="small">Version <span class="ver" data-for="Android">0.1.5</span> · Free · Android 7.0 or later · Early test version</span>
       </div>
       <div class="note">
         <p><strong>It isn't on Google Play yet, so you install it from this page.</strong> Open this page on your phone, then:</p>
@@ -117,7 +117,7 @@
         if (android) {
           get.href = base + 'Sprite-Sanctuary-Android.apk';
           get.textContent = 'Download for Android';
-          document.getElementById('needs').textContent = 'Free · Android 7.0 or later · Early test version';
+          document.getElementById('needs').innerHTML = 'Version <span class="ver" data-for="Android">' + document.querySelector('#android-get .ver').textContent + '</span> · Free · Android 7.0 or later · Early test version';
           other.innerHTML = 'On a computer? <a href="' + base + 'Sprite-Sanctuary-Setup.exe">Download for Windows</a> or <a href="' + macPkg + '">version 0.1.2 for Mac</a>';
           document.getElementById('phone').hidden = true;
           document.getElementById('update').hidden = true;
@@ -132,6 +132,23 @@
           document.getElementById('windows-note').hidden = true;
         } else {
           document.getElementById('mac-note').hidden = true;
+        }
+        // The version beside each button. It's written in the page, and GitHub is asked for the latest release so it
+        // stays right after a new one. A release that rebuilt only one installer says in its notes which one is
+        // unchanged ("The Android installer is unchanged from 0.1.4"), so that button keeps its own version.
+        if (window.fetch) {
+          fetch('https://api.github.com/repos/Quadeatschool/sprite-sanctuary/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (r) {
+              var tag = r && /^v(\d+\.\d+\.\d+)$/.exec(r.tag_name || '');
+              if (!tag) return;
+              var kept = {};
+              var unchanged = /The (Windows|Android) installer is unchanged from (\d+\.\d+\.\d+)/g;
+              for (var m = unchanged.exec(r.body || ''); m; m = unchanged.exec(r.body || '')) kept[m[1]] = m[2];
+              var spans = document.querySelectorAll('.ver');
+              for (var i = 0; i < spans.length; i++) spans[i].textContent = kept[spans[i].getAttribute('data-for')] || tag[1];
+            })
+            .catch(function () {});
         }
       })();
     </script>
@@ -165,7 +182,7 @@
     <footer>
       <a href="privacy-policy.html">Privacy policy</a>
       <a href="https://github.com/Quadeatschool/sprite-sanctuary/issues">Report a problem</a>
-      <p>This site uses no analytics or tracking. One small script picks the download for your device, and it sends nothing.</p>
+      <p>This site uses no analytics or tracking. One small script picks the download for your device and asks GitHub, where the downloads are kept, for the latest version number. It sends nothing about you.</p>
     </footer>
   </main>
 </body>
