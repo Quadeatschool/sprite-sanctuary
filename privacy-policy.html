@@ -57,7 +57,7 @@
   <main>
     <p><a href="./">Sprite Sanctuary</a></p>
     <h1>Sprite Sanctuary Privacy Policy</h1>
-    <p class="updated"><strong>Last updated:</strong> November 30, 2026</p>
+    <p class="updated"><strong>Last updated:</strong> December 2, 2026</p>
 
     <p>Sprite Sanctuary is a desktop app for Windows and Mac: a pixel pet on your desktop that shows, by its mood, whether you are doing what you planned for right now. It has an optional browser extension for Chrome and Brave, "Sprite Bridge", and an Android app, which is still being tested. This policy covers the desktop app, the extension and the Android app. It describes how the current versions actually behave.</p>
 
@@ -71,7 +71,8 @@
         <li>When it asks the AI whether a window is on task, it sends a small <strong>screenshot of that window</strong> with its title, unless you turn off "Let the AI see the window in front". Only the window in front is in it. Screenshots are never saved, on your computer or on our server. It doesn't record the screen or what you type into other apps.</li>
         <li>Your plan, your pet, your answers about you, your weekly review and what you ask the AI to remember <strong>sync to your Sprite Sanctuary account</strong>, so your computers and your phone share them.</li>
         <li>The log of what it sees on your screen stays on that computer. Only each day's totals (minutes on and off task) go to your account, for the weekly review on your phone, along with any site or app you mark as part of a task.</li>
-        <li>To judge a window, its title and address go to <strong>the AI you pick</strong>: Sprite Sanctuary AI, which passes them through our server to Anthropic (we keep only how much you used), or your own Claude Code or ChatGPT plan. The AI box on your phone always uses Sprite Sanctuary AI.</li>
+        <li>To judge a window, its title and address go to <strong>Sprite Sanctuary AI</strong>, which passes them through our server to Anthropic (we keep only how much you used). Versions before 0.1.5, including the Mac version on the download page, can use your own Claude Code or ChatGPT plan instead (section 4).</li>
+        <li>To see if there's a newer version, Sprite Sanctuary 0.1.5 and later download a small file from GitHub, where the installers are kept (section 11).</li>
         <li>On your phone, blocking looks at which app is in front only on the phone. Nothing about the apps you use leaves the phone.</li>
         <li>Your account goes through Supabase Auth. Google Calendar access is optional and read-only.</li>
         <li>No ads, no analytics, no usage statistics, and your data is never sold.</li>
@@ -84,7 +85,7 @@
         <li><a href="#observed">What Sprite Sanctuary observes</a></li>
         <li><a href="#local">What stays on your computer</a></li>
         <li><a href="#sync">What syncs to your account</a></li>
-        <li><a href="#ai">The AI you pick</a></li>
+        <li><a href="#ai">The AI</a></li>
         <li><a href="#account">Your Sprite Sanctuary account (Supabase Auth)</a></li>
         <li><a href="#google">Google Calendar</a></li>
         <li><a href="#extension">The browser extension</a></li>
@@ -142,12 +143,12 @@
     <p><strong>Never synced:</strong> the activity log (window titles, addresses, app names and verdicts), screenshots (they are never saved anywhere), AI box messages, sign-in tokens, your Google connection, which AI you picked, and anything about which phone apps you use or which ones you allowed.</p>
     <p>Synced items are stored in a database run by Supabase, the same service that handles your sign-in (section 5). Each account can read and change only its own items. When you sign out of a computer, it stops syncing and keeps its own copy. When you sign out of the phone, it clears the account's data from the phone.</p>
 
-    <h2 id="ai">4. The AI you pick</h2>
-    <p>Sprite Sanctuary uses an AI to judge windows that your own lists don't decide, and for the AI box, where you plan your day and change your plan by typing. In <strong>Settings → AI</strong> you pick one of three:</p>
+    <h2 id="ai">4. The AI</h2>
+    <p>Sprite Sanctuary uses an AI to judge windows that your own lists don't decide, and for the AI box, where you plan your day and change your plan by typing. From version 0.1.5 it uses Sprite Sanctuary AI. Earlier versions, including the Mac version on the download page, let you pick one of three in <strong>Settings → AI</strong>:</p>
     <ul>
       <li><strong>Sprite Sanctuary AI</strong> (the default). It needs nothing installed; being signed in is enough. Each request goes from the app to our server (a Supabase Edge Function). The server checks that you are signed in and within the daily limit, then passes the request to Anthropic's Claude API using our own API key. Your email and account ID are not sent to Anthropic. We don't store what was asked or answered. We keep only how much you used: for each day, the number of requests, the amount of text in and out (in tokens), and what it cost. We use this to keep to the daily limits, and may use it later to charge for a subscription. The app doesn't show these numbers yet.</li>
-      <li><strong>Claude Code.</strong> If you choose <strong>Link Claude</strong>, Sprite Sanctuary runs Anthropic's Claude Code on your computer, which you sign in to yourself. Sprite Sanctuary never sees or stores your Claude credentials. Requests go through your own account, not our server.</li>
-      <li><strong>ChatGPT.</strong> If you choose <strong>Continue with ChatGPT</strong>, you sign in with OpenAI in your browser, and Sprite Sanctuary sends requests to OpenAI using your ChatGPT plan. Sprite Sanctuary never sees your OpenAI password. It keeps the sign-in tokens OpenAI gives it, encrypted (section 2), and sends them only to OpenAI. Requests go through your own account, not our server.</li>
+      <li><strong>Claude Code</strong> (before 0.1.5). If you choose <strong>Link Claude</strong>, Sprite Sanctuary runs Anthropic's Claude Code on your computer, which you sign in to yourself. Sprite Sanctuary never sees or stores your Claude credentials. Requests go through your own account, not our server.</li>
+      <li><strong>ChatGPT</strong> (before 0.1.5). If you choose <strong>Continue with ChatGPT</strong>, you sign in with OpenAI in your browser, and Sprite Sanctuary sends requests to OpenAI using your ChatGPT plan. Sprite Sanctuary never sees your OpenAI password. It keeps the sign-in tokens OpenAI gives it, encrypted (section 2), and sends them only to OpenAI. Requests go through your own account, not our server.</li>
     </ul>
     <p>The AI box on the Android app always uses Sprite Sanctuary AI.</p>
     <p>Whichever AI you pick, this is what is sent to it:</p>
@@ -233,7 +234,8 @@
       <li>We don't show ads, and we don't use analytics, tracking or usage statistics, in the app, the extension, the Android app or this website.</li>
       <li>Sprite Sanctuary has no remote viewing, administrator or reporting features. Nobody else can see your activity log.</li>
     </ul>
-    <p>The only services Sprite Sanctuary sends data to are the ones described above: Supabase for your account, sync and Sprite Sanctuary AI's server; Anthropic, through our server, when you use Sprite Sanctuary AI; Google Calendar if you connect it; and Claude Code or OpenAI through your own account if you pick one.</p>
+    <p>The only services Sprite Sanctuary sends data to are the ones described above: Supabase for your account, sync and Sprite Sanctuary AI's server; Anthropic, through our server, when you use Sprite Sanctuary AI; Google Calendar if you connect it; Claude Code or OpenAI through your own account if you pick one in a version before 0.1.5; and GitHub, for updates.</p>
+    <p><strong>Updates.</strong> Sprite Sanctuary 0.1.5 and later, on Windows and Android, check for a newer version soon after they start and every 6 hours (the phone app: when you open it). Each check downloads one small file from GitHub, where the installers are kept. It sends nothing about you, but GitHub sees your IP address, as with any download. If you press Update, the new installer comes from GitHub too. The Mac version doesn't check.</p>
     <div class="todo"><strong>OWNER TODO:</strong> The people who run the Supabase project can technically see what syncs to accounts. Say when, if ever, you would look at it (for example, only to fix a problem someone reports, or when the law requires it).</div>
 
     <h2 id="children">12. Children</h2>
