@@ -61,7 +61,8 @@
       <a class="button" id="get" href="https://github.com/Quadeatschool/sprite-sanctuary/releases/latest/download/Sprite-Sanctuary-Setup.exe">Download for Windows</a>
       <span class="small" id="needs">Free · Windows 10 or 11 (64-bit) · Early test version</span>
     </div>
-    <p class="small other" id="other">On a Mac? <a href="https://github.com/Quadeatschool/sprite-sanctuary/releases/latest/download/Sprite-Sanctuary-Mac.pkg">Download for Mac</a> (Apple Silicon and Intel)</p>
+    <!-- New releases have no Mac installer for now (focus-pet Q326), so the Mac link goes to 0.1.2, the last one with it. -->
+    <p class="small other" id="other">On a Mac? <a href="https://github.com/Quadeatschool/sprite-sanctuary/releases/download/v0.1.2/Sprite-Sanctuary-Mac.pkg">Download version 0.1.2 for Mac</a> (Apple Silicon and Intel). The Mac version is a few updates behind for now.</p>
     <p class="small other" id="phone">On an Android phone? <a href="#android">Get the phone app</a> (Android 7.0 or later). iPhone: not yet.</p>
     <p class="small" id="update">Already have it? Download and run the new version. It notices the one you have and updates it, keeping your plan, your pet and your settings.</p>
 
@@ -107,6 +108,7 @@
       // Picks the download for this device. It sends nothing anywhere.
       (function () {
         var base = 'https://github.com/Quadeatschool/sprite-sanctuary/releases/latest/download/';
+        var macPkg = 'https://github.com/Quadeatschool/sprite-sanctuary/releases/download/v0.1.2/Sprite-Sanctuary-Mac.pkg';
         var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
         var android = /android/i.test(platform) || /android/i.test(navigator.userAgent || '');
         var mac = !android && /mac/i.test(platform) && !(navigator.maxTouchPoints > 1); // an iPad says it's a Mac
@@ -116,16 +118,16 @@
           get.href = base + 'Sprite-Sanctuary-Android.apk';
           get.textContent = 'Download for Android';
           document.getElementById('needs').textContent = 'Free · Android 7.0 or later · Early test version';
-          other.innerHTML = 'On a computer? <a href="' + base + 'Sprite-Sanctuary-Setup.exe">Download for Windows</a> or <a href="' + base + 'Sprite-Sanctuary-Mac.pkg">Download for Mac</a>';
+          other.innerHTML = 'On a computer? <a href="' + base + 'Sprite-Sanctuary-Setup.exe">Download for Windows</a> or <a href="' + macPkg + '">version 0.1.2 for Mac</a>';
           document.getElementById('phone').hidden = true;
           document.getElementById('update').hidden = true;
           document.getElementById('android-get').hidden = true;
           document.getElementById('windows-note').hidden = true;
           document.getElementById('mac-note').hidden = true;
         } else if (mac) {
-          get.href = base + 'Sprite-Sanctuary-Mac.pkg';
+          get.href = macPkg;
           get.textContent = 'Download for Mac';
-          document.getElementById('needs').textContent = 'Free · Apple Silicon and Intel Macs · Early test version';
+          document.getElementById('needs').textContent = 'Free · Apple Silicon and Intel Macs · Version 0.1.2: the Mac version is a few updates behind for now';
           other.innerHTML = 'On Windows? <a href="' + base + 'Sprite-Sanctuary-Setup.exe">Download for Windows</a> (Windows 10 or 11, 64-bit)';
           document.getElementById('windows-note').hidden = true;
         } else {
