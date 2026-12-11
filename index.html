@@ -43,6 +43,7 @@
     a { color: var(--accent); }
     footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
     footer a { margin-right: 18px; font-weight: 600; }
+    footer p a { margin-right: 0; font-weight: normal; color: inherit; }
   </style>
 </head>
 <body>
@@ -148,9 +149,9 @@
           if (ev.type === 'auxclick' && ev.button !== 1) return; // a middle-click opens the download too; a right-click doesn't
           var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
           var href = a ? a.href : '';
-          if (/Sprite-Sanctuary-Setup\.exe$/.test(href)) count('windows');
-          else if (/Sprite-Sanctuary-Android\.apk$/.test(href)) count('android');
-          else if (/Sprite-Sanctuary-Mac\.pkg$/.test(href)) count('mac');
+          if (/\.exe$/i.test(href)) count('windows');
+          else if (/\.apk$/i.test(href)) count('android');
+          else if (/\.pkg$/i.test(href)) count('mac');
         }
         document.addEventListener('click', clicked);
         document.addEventListener('auxclick', clicked);
