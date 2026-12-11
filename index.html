@@ -105,7 +105,7 @@
     </section>
 
     <script>
-      // Picks the download for this device. It sends nothing anywhere.
+      // Picks the download for this device, and counts visits and download clicks (below).
       (function () {
         var base = 'https://github.com/Quadeatschool/sprite-sanctuary/releases/latest/download/';
         var macPkg = 'https://github.com/Quadeatschool/sprite-sanctuary/releases/download/v0.1.2/Sprite-Sanctuary-Mac.pkg';
@@ -133,6 +133,24 @@
         } else {
           document.getElementById('mac-note').hidden = true;
         }
+        // The counter: adds 1 to today's count of page views or of clicks on each download. It sends only the page,
+        // what happened ("view", "windows", "android" or "mac") and the domain of the site that linked here, if any.
+        // No cookies, no IDs, nothing stored in the browser. Skipped if the browser asks not to be tracked.
+        var counter = 'https://aliwlfandxgsulphthzj.supabase.co/functions/v1/site-count';
+        var from = '';
+        try { if (document.referrer) { from = new URL(document.referrer).hostname; if (from === location.hostname) from = ''; } } catch (e) { from = ''; }
+        function count(what) {
+          if (!navigator.sendBeacon || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+          try { navigator.sendBeacon(counter, JSON.stringify({ p: 'home', e: what, r: from })); } catch (e) {}
+        }
+        count('view');
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+          var href = a ? a.href : '';
+          if (/Sprite-Sanctuary-Setup\.exe$/.test(href)) count('windows');
+          else if (/Sprite-Sanctuary-Android\.apk$/.test(href)) count('android');
+          else if (/Sprite-Sanctuary-Mac\.pkg$/.test(href)) count('mac');
+        });
         // The version beside each button. It's written in the page, and GitHub is asked for the latest release so it
         // stays right after a new one. A release that rebuilt only one installer says in its notes which one is
         // unchanged ("The Android installer is unchanged from 0.1.4"), so that button keeps its own version.
@@ -182,7 +200,7 @@
     <footer>
       <a href="privacy-policy.html">Privacy policy</a>
       <a href="https://github.com/Quadeatschool/sprite-sanctuary/issues">Report a problem</a>
-      <p>This site uses no analytics or tracking. One small script picks the download for your device and asks GitHub, where the downloads are kept, for the latest version number. It sends nothing about you.</p>
+      <p>This site collects anonymous analytics.</p>
     </footer>
   </main>
 </body>
