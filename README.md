@@ -1,4 +1,4 @@
-# Sprite Sanctuary
+# Squedule
 
 A pixel pet that lives on your desktop and shows, by its mood alone, whether you're doing what you planned right now.
 
