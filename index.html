@@ -144,13 +144,16 @@
           try { navigator.sendBeacon(counter, JSON.stringify({ p: 'home', e: what, r: from })); } catch (e) {}
         }
         count('view');
-        document.addEventListener('click', function (ev) {
+        function clicked(ev) {
+          if (ev.type === 'auxclick' && ev.button !== 1) return; // a middle-click opens the download too; a right-click doesn't
           var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
           var href = a ? a.href : '';
           if (/Sprite-Sanctuary-Setup\.exe$/.test(href)) count('windows');
           else if (/Sprite-Sanctuary-Android\.apk$/.test(href)) count('android');
           else if (/Sprite-Sanctuary-Mac\.pkg$/.test(href)) count('mac');
-        });
+        }
+        document.addEventListener('click', clicked);
+        document.addEventListener('auxclick', clicked);
         // The version beside each button. It's written in the page, and GitHub is asked for the latest release so it
         // stays right after a new one. A release that rebuilt only one installer says in its notes which one is
         // unchanged ("The Android installer is unchanged from 0.1.4"), so that button keeps its own version.
