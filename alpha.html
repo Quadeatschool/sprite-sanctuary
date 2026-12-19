@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unlisted: no other page links here, and search engines are asked to leave it out. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Squedule test build</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=3">
+  <style>
+    :root { color-scheme: light; --bg: #f6f7f4; --fg: #1d2420; --muted: #526057; --card: #ffffff; --line: #dde2da; --accent: #2f7f45; --accent-fg: #ffffff; --note: #fff7e0; --note-line: #ecd89a; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { color-scheme: dark; --bg: #16181d; --fg: #e8ebe6; --muted: #aab5ad; --card: #20242b; --line: #343a42; --accent: #7bd58e; --accent-fg: #10140f; --note: #2a2618; --note-line: #574c25; }
+    }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: #16181d; --fg: #e8ebe6; --muted: #aab5ad; --card: #20242b; --line: #343a42; --accent: #7bd58e; --accent-fg: #10140f; --note: #2a2618; --note-line: #574c25; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 16px 72px; }
+    img.px { image-rendering: pixelated; image-rendering: crisp-edges; }
+    .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .hero img { width: 150px; height: auto; }
+    .hero div { flex: 1 1 280px; }
+    h1 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 10px; }
+    .lede { font-size: 1.15rem; color: var(--muted); margin: 0; }
+    .download { margin: 28px 0 8px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .button { display: inline-block; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 10px; }
+    .button:hover { filter: brightness(1.08); }
+    .small { color: var(--muted); font-size: 0.92rem; }
+    #status { margin: 28px 0 8px; }
+    .note { background: var(--note); border: 1px solid var(--note-line); border-radius: 10px; padding: 14px 18px; margin: 20px 0; }
+    .note p { margin: 0 0 6px; }
+    .note p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    footer a { margin-right: 18px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <img class="px" src="logo.png?v=3" width="240" height="240" alt="The chimera pet: a lion, a goat and a snake in pixel art">
+      <div>
+        <h1>Squedule test build</h1>
+        <p class="lede">An unfinished build for testing, so things may break. Installing it replaces the regular Squedule on your device.</p>
+      </div>
+    </div>
+
+    <!-- The script below fills this in from GitHub: the newest pre-release and its two installers. -->
+    <p class="small" id="status" hidden>Looking for the newest test build…</p>
+    <noscript><p class="small">This page needs JavaScript to find the newest test build. You can also find it on <a href="https://github.com/Quadeatschool/sprite-sanctuary/releases">GitHub</a>.</p></noscript>
+
+    <div class="note" id="newer" hidden>
+      <p>The regular Squedule (<span id="official"></span>) is newer than this test build. <a href="index.html">Get the regular version</a></p>
+    </div>
+
+    <div id="found" hidden>
+      <div class="download" id="buttons">
+        <a class="button" id="windows" href="#">Download for Windows</a>
+        <a class="button" id="android" href="#">Download for Android</a>
+        <span class="small">Version <span id="tag"></span> · <span id="date"></span></span>
+      </div>
+      <div class="note">
+        <p><strong>On Windows,</strong> if you see "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+        <p><strong>On Android,</strong> if it says your browser isn't allowed to install unknown apps, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, and go back. Play Protect may warn you, because the app isn't from Google Play. Choose to install anyway.</p>
+      </div>
+    </div>
+
+    <script>
+      // Finds the newest test build: the newest GitHub pre-release with a Windows or Android installer. It sends nothing anywhere.
+      (function () {
+        var status = document.getElementById('status');
+        var regular = ' <a href="index.html">Get the regular version</a>';
+        status.hidden = false;
+        if (!window.fetch) return say('This browser can\'t look for the test build.' + regular);
+
+        function say(html) { status.innerHTML = html; }
+
+        // [major, minor, patch, pre-release parts], or null for a tag that isn't vX.Y.Z or vX.Y.Z-something.
+        function parse(tag) {
+          var m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(tag || '');
+          return m ? [+m[1], +m[2], +m[3], m[4] ? m[4].split('.') : []] : null;
+        }
+
+        // Semantic version order: 0.3.0-alpha.1 < 0.3.0-alpha.2 < 0.3.0 < 0.3.1-alpha.1.
+        function newer(a, b) {
+          for (var i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
+          var x = a[3], y = b[3];
+          if (!x.length || !y.length) return !x.length && y.length > 0;
+          for (var j = 0; j < Math.max(x.length, y.length); j++) {
+            if (x[j] === undefined) return false;
+            if (y[j] === undefined) return true;
+            if (x[j] === y[j]) continue;
+            var nx = /^\d+$/.test(x[j]), ny = /^\d+$/.test(y[j]);
+            if (nx && ny) return +x[j] > +y[j];
+            if (nx !== ny) return ny;
+            return x[j] > y[j];
+          }
+          return false;
+        }
+
+        function asset(release, name) {
+          var list = release.assets || [];
+          for (var i = 0; i < list.length; i++) {
+            var url = list[i].browser_download_url || '';
+            if (list[i].name === name && url.indexOf('https://github.com/') === 0) return url;
+          }
+          return null;
+        }
+
+        function show(release, official) {
+          var win = asset(release, 'Sprite-Sanctuary-Setup.exe');
+          var apk = asset(release, 'Sprite-Sanctuary-Android.apk');
+          var buttons = document.getElementById('buttons');
+          var winButton = document.getElementById('windows');
+          var apkButton = document.getElementById('android');
+          if (win) winButton.href = win; else winButton.hidden = true;
+          if (apk) apkButton.href = apk; else apkButton.hidden = true;
+          if (/android/i.test(navigator.userAgent || '')) buttons.insertBefore(apkButton, winButton);
+          document.getElementById('tag').textContent = release.tag_name.replace(/^v/, '');
+          var when = new Date(release.published_at || release.created_at);
+          document.getElementById('date').textContent = isNaN(when) ? '' : when.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+          if (official && newer(parse(official.tag_name), parse(release.tag_name))) {
+            document.getElementById('official').textContent = official.tag_name.replace(/^v/, '');
+            document.getElementById('newer').hidden = false;
+          }
+          status.hidden = true;
+          document.getElementById('found').hidden = false;
+        }
+
+        fetch('https://api.github.com/repos/Quadeatschool/sprite-sanctuary/releases?per_page=20', { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (releases) {
+            var test = null, official = null;
+            for (var i = 0; i < releases.length; i++) {
+              var r = releases[i];
+              if (r.draft || !parse(r.tag_name)) continue;
+              if (!r.prerelease) {
+                if (!official || newer(parse(r.tag_name), parse(official.tag_name))) official = r;
+              } else if (asset(r, 'Sprite-Sanctuary-Setup.exe') || asset(r, 'Sprite-Sanctuary-Android.apk')) {
+                if (!test || (r.published_at || '') > (test.published_at || '')) test = r;
+              }
+            }
+            if (test) show(test, official);
+            else say('There\'s no test build right now.' + regular);
+          })
+          .catch(function () { say('We couldn\'t check for a test build. Try again later.' + regular); });
+      })();
+    </script>
+
+    <footer>
+      <a href="index.html">Squedule</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="https://github.com/Quadeatschool/sprite-sanctuary/issues">Report a problem</a>
+      <p>This page uses no analytics or tracking. One small script asks GitHub, where the downloads are kept, for the newest test build. It sends nothing about you.</p>
+    </footer>
+  </main>
+</body>
+</html>
